@@ -1,4 +1,3 @@
-"""
 # sPlaytime Eklentisi
 
 ![License](https://img.shields.io/badge/License-MIT-blue)
@@ -23,13 +22,13 @@
 
 ## İzinler
 
-| İzin                        | Açıklama                                        | Varsayılan |
-|-----------------------------|-------------------------------------------------|------------|
-| `splaytime.*`               | Tüm komutlara ve özelliklere izin verir         | `op`       |
-| `splaytime.command.*`       | Tüm komutlar için izin                          | `op`       |
-| `splaytime.command.reload`  | `/splaytime-reload` komutu izni                 | `op`       |
-| `splaytime.command.pt`      | `/playtime` komutu izni                         | `true`     |
-| `splaytime.command.pt.others` | Başka oyuncuların oyun süresine bakma izni  | `true`     |
+| İzin                          | Açıklama                                   | Varsayılan |
+|-------------------------------|--------------------------------------------|------------|
+| `splaytime.*`                 | Tüm komutlara ve özelliklere izin verir    | `op`       |
+| `splaytime.command.*`         | Tüm komutlar için izin                     | `op`       |
+| `splaytime.command.reload`    | `/splaytime-reload` komutu izni            | `op`       |
+| `splaytime.command.pt`        | `/playtime` komutu izni                    | `true`     |
+| `splaytime.command.pt.others` | Başka oyuncuların oyun süresine bakma izni | `true`     |
 
 ## Kurulum
 
