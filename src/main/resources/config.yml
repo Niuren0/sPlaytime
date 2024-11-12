@@ -1,0 +1,6 @@
+messages:
+  prefix: "&esPlaytime&7: "
+  reloaded: "{prefix} &aPlugin reloaded successfully."
+  noPerm: "{prefix} &cYou don't have permission to use this command!"
+  onlyPlayers: "{prefix} &cOnly players can use this command!"
+  playTime: "{prefix} &c{player}'s Playtime: {hours}:{minutes}:{seconds}!"

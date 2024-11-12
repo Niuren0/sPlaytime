@@ -1,0 +1,43 @@
+name: sPlaytime
+version: '1.0.0'
+main: com.softepen.sPlayTime.sPlaytime
+api-version: '1.18'
+prefix: sPlaytime
+authors: [ Niuren_ ]
+description: Softepen playtime plugin
+website: https://softepen.com
+
+commands:
+  playtime:
+    description: Playtime command
+  pt:
+    description: Playtime command
+  splaytime:
+    description: Playtime command
+  spt:
+    description: Playtime command
+  splaytime-reload:
+    description: Reload command
+
+permissions:
+  splaytime.command.reload:
+    description: Permission to reload the plugin
+    default: op
+  splaytime.command.pt:
+    description: Permission to playtime commands
+    default: true
+  splaytime.command.pt.others:
+    description: Permission to playtime command for see another player
+    default: true
+  splaytime.command.*:
+    description: Permission to all commands
+    default: op
+    children:
+      splaytime.command.reload: true
+      splaytime.command.pt: true
+      splaytime.command.pt.others: true
+  splaytime.*:
+    description: Permission to all plugin
+    default: op
+    children:
+      splaytime.command.*: true
