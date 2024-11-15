@@ -26,6 +26,9 @@ public class PlaytimeCommand implements CommandExecutor {
                 commandSender.sendMessage(configManager.getPrefixString("messages.onlyPlayers"));
                 return true;
             }
+        } else if (args.length >= 2) {
+            new ResetCommand().onCommand(commandSender, command, s, args);
+            return true;
         } else {
             if (commandSender.hasPermission("splaytime.command.pt.others") || commandSender.hasPermission("splaytime.command.*") ||commandSender.hasPermission("splaytime.*")) {
                 name = args[0];
@@ -41,8 +44,6 @@ public class PlaytimeCommand implements CommandExecutor {
         if (player != null && player.isOnline()) {
             long joinTime = joinTimes.getOrDefault(player, System.currentTimeMillis());
             sessionTime = System.currentTimeMillis() - joinTime;
-            System.out.println(joinTimes.get(player));
-            System.out.println(System.currentTimeMillis() + " - " + joinTime + " = " + sessionTime);
         }
 
         long totalTime = dataManager.getLong(name, 0L) + sessionTime;
@@ -50,10 +51,14 @@ public class PlaytimeCommand implements CommandExecutor {
         String playTimeMessage = configManager.getPrefixString("messages.playTime");
 
         String finalMessage = playTimeMessage
-                .replace("{player}", name)
-                .replace("{hours}", String.format("%02d", totalTime / 3600000))
-                .replace("{minutes}", String.format("%02d", (totalTime % 3600000) / 60000))
-                .replace("{seconds}", String.format("%02d", (totalTime % 60000) / 1000));
+            .replace("{player}", name)
+            .replace("{years}", String.valueOf(totalTime / (365L * 24 * 3600000)))
+            .replace("{months}", String.valueOf((totalTime % (365L * 24 * 3600000)) / (30L * 24 * 3600000)))
+            .replace("{weeks}", String.valueOf((totalTime % (30L * 24 * 3600000)) / (7L * 24 * 3600000)))
+            .replace("{days}", String.valueOf((totalTime % (7L * 24 * 3600000)) / (24 * 3600000)))
+            .replace("{hours}", String.format("%02d", (totalTime % (24 * 3600000)) / 3600000))
+            .replace("{minutes}", String.format("%02d", (totalTime % 3600000) / 60000))
+            .replace("{seconds}", String.format("%02d", (totalTime % 60000) / 1000));
 
         commandSender.sendMessage(finalMessage);
 

@@ -10,6 +10,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class PlaytimeCommandTabComplete implements TabCompleter {
     @Override
@@ -18,10 +19,9 @@ public class PlaytimeCommandTabComplete implements TabCompleter {
         List<String> COMMANDS = new ArrayList<>();
 
         if (args.length == 1) {
-            if (commandSender.hasPermission("splaytime.command.reload") || commandSender.hasPermission("splaytime.command.*") ||commandSender.hasPermission("splaytime.*")) {
-                COMMANDS.add("reload");
+            if (commandSender.hasPermission("splaytime.command.reset") || commandSender.hasPermission("splaytime.command.*") ||commandSender.hasPermission("splaytime.*")) {
+                COMMANDS.add("reset");
             }
-
 
             if (commandSender.hasPermission("splaytime.command.pt.others") || commandSender.hasPermission("splaytime.command.*") ||commandSender.hasPermission("splaytime.*")) {
                 for (Player player : Bukkit.getOnlinePlayers()) {
@@ -29,9 +29,11 @@ public class PlaytimeCommandTabComplete implements TabCompleter {
                 }
             }
 
-            StringUtil.copyPartialMatches(args[0], COMMANDS, completions);
+        } else if (args.length == 2) {
+            if (Objects.equals(args[1], "reset")) return null;
         }
 
+        StringUtil.copyPartialMatches(args[0], COMMANDS, completions);
         return completions;
     }
 }
