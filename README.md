@@ -32,7 +32,7 @@
 
 ## Kurulum
 
-1. Son sürümü [Releases](https://github.com/username/sPlaytime/releases) sayfasından indirin.
+1. Son sürümü [Releases](https://github.com/niuren0/sPlaytime/releases) sayfasından indirin.
 2. `.jar` dosyasını sunucunuzun `plugins` klasörüne yerleştirin.
 3. Sunucuyu yeniden başlatın veya `/splaytime-reload` komutunu kullanarak eklentiyi etkinleştirin.
 
