@@ -7,6 +7,8 @@ authors: [ Niuren_ ]
 description: Softepen playtime plugin
 website: https://softepen.com
 
+softdepend: ["PlaceholderAPI"]
+
 commands:
   playtime:
     description: Playtime command

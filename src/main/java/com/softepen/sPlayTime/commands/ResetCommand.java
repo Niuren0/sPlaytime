@@ -24,10 +24,10 @@ public class ResetCommand implements CommandExecutor {
         Player player = Bukkit.getPlayer(playerName);
 
         if (player != null && player.isOnline()) {
-            joinTimes.put(player, 0L);
+            playtimes.put(player, 0L);
+        } else {
+            dataManager.set(playerName, 0);
         }
-
-        dataManager.set(playerName, 0);
 
         commandSender.sendMessage(configManager.getPrefixString("messages.resetSuccess").replace("{player}", playerName));
 

@@ -4,6 +4,7 @@ import com.softepen.sPlayTime.commands.PlaytimeCommand;
 import com.softepen.sPlayTime.commands.PlaytimeCommandTabComplete;
 import com.softepen.sPlayTime.commands.ReloadCommand;
 import com.softepen.sPlayTime.managers.FileManager;
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -18,7 +19,7 @@ public final class sPlaytime extends JavaPlugin {
     public static sPlaytime plugin;
     public static FileManager configManager;
     public static FileManager dataManager;
-    public static HashMap<Player, Long> joinTimes = new HashMap<>();
+    public static HashMap<Player, Long> playtimes = new HashMap<>();
 
     @Override
     public void onEnable() {
@@ -53,6 +54,14 @@ public final class sPlaytime extends JavaPlugin {
         for (String line : lines) {
             this.getServer().getConsoleSender().sendMessage(ChatColor.translateAlternateColorCodes('&', line));
         }
+
+        int delay = 20 * 5; // every 5 seconds
+
+        Bukkit.getScheduler().runTaskTimer(this, () -> {
+            for (Player player : Bukkit.getOnlinePlayers()) {
+                playtimes.put(player, playtimes.get(player) + 5000);
+            }
+        }, delay, delay);
     }
 
     @Override

@@ -5,13 +5,17 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 
-import static com.softepen.sPlayTime.sPlaytime.joinTimes;
+import static com.softepen.sPlayTime.sPlaytime.dataManager;
+import static com.softepen.sPlayTime.sPlaytime.playtimes;
 
 public class OnJoin implements Listener {
     @EventHandler
-    public void onPlayerJoin(PlayerJoinEvent event) {
+    public void onPlayerQuit(PlayerJoinEvent event) {
         Player player = event.getPlayer();
+        String playerName = player.getName();
 
-        joinTimes.put(player, System.currentTimeMillis());
+        Long playtime = dataManager.getLong(playerName, 0L);
+
+        playtimes.put(player, playtime);
     }
 }
